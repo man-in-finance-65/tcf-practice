@@ -140,6 +140,7 @@ main { min-width: 0; }
 .level { font-size: .8rem; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); vertical-align: middle; }
 .instructions { background: var(--accent-soft); padding: 10px 12px; border-radius: 8px; }
 .audio-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.no-sound[hidden] { display: none; }
 .q-card {
   background: var(--surface);
   border: 1px solid var(--line);

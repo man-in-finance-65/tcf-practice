@@ -40,24 +40,30 @@ export function start(container) {
     body.innerHTML = `
       <p class="instructions">Read all 4 questions first. Then press <strong>Play audio</strong> — you hear it once.
       After the audio, each question gets ${SECONDS_PER_QUESTION} seconds.</p>
-      <div class="audio-bar"><button class="primary play">▶ Play audio</button><span class="audio-status muted"></span></div>
+      <div class="audio-bar"><button class="primary play">▶ Play audio</button><button class="no-sound" hidden>I hear nothing</button><span class="audio-status muted"></span></div>
       <div class="quiz"></div>
       <div class="after"></div>`;
     quiz = createQuiz(body.querySelector('.quiz'), data.questions, { seconds: SECONDS_PER_QUESTION });
 
     const playBtn = body.querySelector('.play');
+    const noSoundBtn = body.querySelector('.no-sound');
     const status = body.querySelector('.audio-status');
     const audioBar = body.querySelector('.audio-bar');
+    let attempts = 0;
     const audioDone = await new Promise((resolve) => {
       // Runs straight from a tap (Play or Try again): iOS requires that.
       const play = () => {
         playBtn.disabled = true;
-        speak(data.script, {
+        attempts += 1;
+        const stopWithError = speak(data.script, {
+          // A voice can be listed but silent, so a retry lets the phone pick its own.
+          useDefaultVoice: attempts > 1,
           onStatus: (s) => { status.textContent = s; },
           onEnd: () => resolve('Audio finished.'),
           onError: (msg) => {
             // Never strand the learner: say what failed, allow a retry or reading the script.
             status.textContent = '';
+            noSoundBtn.hidden = true;
             const box = document.createElement('div');
             box.className = 'error-box';
             box.innerHTML = `<p>${esc(msg)}</p>`;
@@ -75,10 +81,17 @@ export function start(container) {
             audioBar.after(box);
           },
         });
+        // The browser can report normal playback while the phone stays silent, so
+        // only the learner can tell us.
+        if (stopWithError) {
+          noSoundBtn.hidden = false;
+          noSoundBtn.onclick = () => stopWithError(NO_SOUND_HELP);
+        }
       };
       playBtn.onclick = play;
     });
     if (!alive) return;
+    noSoundBtn.hidden = true;
     status.textContent = audioDone;
 
     const answers = await quiz.start();
@@ -100,10 +113,25 @@ export function start(container) {
     alive = false;
     quiz?.stop();
     window.speechSynthesis?.cancel();
+    if (navigator.audioSession) navigator.audioSession.type = 'auto';
   };
 }
 
 // ---------- Text-to-speech ----------
+
+const NO_SOUND_HELP = 'Turn the volume up, turn off silent mode on your phone, and check it isn’t connected to Bluetooth headphones. Then tap Try again. If you still hear nothing, read the script instead.';
+
+// 0.05 s of silence (8-bit mono WAV, 8 kHz).
+const SILENT_CLIP = 'data:audio/wav;base64,' + btoa(
+  'RIFF\xb4\x01\0\0WAVEfmt \x10\0\0\0\x01\0\x01\0\x40\x1f\0\0\x40\x1f\0\0\x01\0\x08\0data\x90\x01\0\0' + '\x80'.repeat(400));
+
+// An iPhone in silent mode mutes web speech while still reporting that it plays.
+// Declaring the page as media playback (like a video) makes it audible. Must run
+// inside the tap. Older iOS has no audioSession; the silent clip is for those.
+function playThroughSilentMode() {
+  if (navigator.audioSession) navigator.audioSession.type = 'playback';
+  new Audio(SILENT_CLIP).play().catch(() => {}); // best effort: speech is still tried
+}
 
 // Voices load asynchronously (Safari only starts after the first getVoices call).
 // Asking when CO opens means they're ready by the time the learner taps Play,
@@ -123,10 +151,11 @@ const liveUtterances = []; // Chrome can garbage-collect utterances and never fi
 // Must run synchronously inside the tap handler, with no await before speak():
 // iOS Safari only plays speech started directly by a user gesture and otherwise
 // does nothing at all, without firing any error.
-function speak(script, { onStatus, onEnd, onError }) {
+// Returns a function that stops the speech and reports an error message.
+function speak(script, { useDefaultVoice, onStatus, onEnd, onError }) {
   if (!('speechSynthesis' in window)) {
     onError('This browser has no text-to-speech (Web Speech API), so the audio can’t play.');
-    return;
+    return null;
   }
   let started = false;
   let finished = false;
@@ -138,6 +167,7 @@ function speak(script, { onStatus, onEnd, onError }) {
     onError(msg);
   };
 
+  playThroughSilentMode();
   const voice = frenchVoice();
   // Safari can drop an utterance queued right after cancel(), so only cancel if needed.
   if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
@@ -147,7 +177,7 @@ function speak(script, { onStatus, onEnd, onError }) {
   parts.forEach((text, i) => {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = voice?.lang || 'fr-FR';
-    if (voice) u.voice = voice;
+    if (voice && !useDefaultVoice) u.voice = voice;
     u.rate = 0.95;
     u.onstart = () => { started = true; };
     if (i === parts.length - 1) {
@@ -165,13 +195,14 @@ function speak(script, { onStatus, onEnd, onError }) {
     liveUtterances.push(u);
     speechSynthesis.speak(u);
   });
-  onStatus(voice ? `Playing… (voice: ${voice.name})` : 'Playing… (no French voice found on this device — pronunciation may be off)');
+  onStatus(voice && useDefaultVoice ? 'Playing…' : voice ? `Playing… (voice: ${voice.name})` : 'Playing… (no French voice found on this device — pronunciation may be off)');
 
   // A blocked or broken speech engine fires no event at all. Without this the
   // questions would stay locked forever with no explanation.
   const watchdog = setTimeout(() => {
     if (!started) {
-      fail('The audio didn’t start. Turn the volume up and check your phone isn’t on silent, then tap Try again. If it still doesn’t play, read the script instead.');
+      fail(`The audio didn’t start. ${NO_SOUND_HELP}`);
     }
   }, 5000);
+  return fail;
 }
