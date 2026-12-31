@@ -3,11 +3,31 @@
 import { apiStep, generateJSON } from './api.js';
 import { CO_GENERATOR } from './prompts.js';
 import { startHuberman } from './timer.js';
+import { createPreparer } from './prefetch.js';
 import { createQuiz, renderResults, validateQuestions, createLevelTracker, levelNote, esc } from './quiz.js';
 
 const SECONDS_PER_QUESTION = 50;
 const tracker = createLevelTracker(); // session state: survives mode switches
 const usedTopics = [];
+
+// The next series is written while the current one is being answered.
+const upcoming = createPreparer({
+  storageKey: 'tcf.nextCO',
+  level: () => tracker.level,
+  generate: (level) => {
+    const userMsg = [
+      `level: ${level}`,
+      `Topics already used this session (never repeat): ${usedTopics.join(', ') || 'none'}`,
+      'Generate one new CO series now.',
+    ].join('\n');
+    return generateJSON(CO_GENERATOR, userMsg, {
+      validate: (o) => {
+        if (typeof o.script !== 'string' || !o.script.trim()) throw new Error('Claude’s reply has no audio script.');
+        validateQuestions(o.questions, 4);
+      },
+    });
+  },
+});
 
 /** Renders CO mode into `container`. Returns a cleanup function. */
 export function start(container) {
@@ -22,20 +42,11 @@ export function start(container) {
       <div class="co-body"></div>`;
     const body = container.querySelector('.co-body');
 
-    const userMsg = [
-      `level: ${tracker.level}`,
-      `Topics already used this session (never repeat): ${usedTopics.join(', ') || 'none'}`,
-      'Generate one new CO series now.',
-    ].join('\n');
-    const data = await apiStep(body, 'Generating a listening series…', () =>
-      generateJSON(CO_GENERATOR, userMsg, {
-        validate: (o) => {
-          if (typeof o.script !== 'string' || !o.script.trim()) throw new Error('Claude’s reply has no audio script.');
-          validateQuestions(o.questions, 4);
-        },
-      }));
+    const data = await apiStep(body, 'Generating a listening series…', () => upcoming.prepare());
     if (!alive) return;
+    upcoming.consume();
     if (data.topic) usedTopics.push(data.topic);
+    upcoming.prepareInBackground();
 
     body.innerHTML = `
       <p class="instructions">Read all 4 questions first. Then press <strong>Play audio</strong> — you hear it once.
@@ -87,6 +98,7 @@ export function start(container) {
     const after = body.querySelector('.after');
     renderResults(after, { mode: 'CO', questions: data.questions, answers, source: data.script });
     const level = tracker.record(answers);
+    upcoming.prepareInBackground(); // only does work if the level changed or the first try failed
     after.insertAdjacentHTML('beforeend', `
       ${levelNote(level, tracker.level)}
       <details><summary>Show the audio script</summary><blockquote>${esc(data.script)}</blockquote></details>

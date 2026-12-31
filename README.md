@@ -54,11 +54,12 @@ Then open <http://localhost:8000>.
 | `prompts.js` | The four skill system prompts, copied verbatim from each `SKILL.md`, plus a short runtime note |
 | `timer.js` | Huberman session timer and the countdown used by questions and EE |
 | `quiz.js` | Shared question runner for CO/CE: confidence slider, results, error tagging, 85/15 rule |
+| `prefetch.js` | Writes the next CO/CE exercise in the background while you answer the current one |
 | `co.js`, `ce.js`, `ee.js` | One file per practice mode |
 | `errorLog.js` | Error log storage, filters, review badges |
 
 **Level-up (85/15) rule:** answers are pooled into blocks of 10. A score of 9 or 10 out of 10 switches the next series to B2. CO series have 4 questions, so leftover answers carry over into the next block.
 
-**Saved data:** only the API key, the error log (`tcf.errorLog.v1`) and the position in the EE prompt cycle are stored. Everything else, including the session timer and current level, resets when you reload the page.
+**Saved data:** only the API key, the error log (`tcf.errorLog.v1`), the position in the EE prompt cycle and the next prepared CO/CE exercise (`tcf.nextCO`, `tcf.nextCE`) are stored. Everything else, including the session timer and current level, resets when you reload the page.
 
 **SDK:** `@anthropic-ai/sdk` is loaded from esm.sh as a single bundled file (`?bundle`), pinned to version 1.2.0 so an SDK update can't silently break the site. It downloads in the background, so the first screen doesn't wait for it.
