@@ -3,6 +3,7 @@
 import { apiStep, generateJSON } from './api.js';
 import { CO_GENERATOR } from './prompts.js';
 import { startHuberman } from './timer.js';
+import { nextRecorded, markPlayed, playRecording } from './recorded.js';
 import { createQuiz, renderResults, validateQuestions, createLevelTracker, levelNote, esc } from './quiz.js';
 
 const SECONDS_PER_QUESTION = 50;
@@ -13,6 +14,7 @@ const usedTopics = [];
 export function start(container) {
   let alive = true;
   let quiz = null;
+  let recording = null; // <audio> element when the series is a recorded one
   startHuberman();
   warmUpVoices();
 
@@ -27,7 +29,9 @@ export function start(container) {
       `Topics already used this session (never repeat): ${usedTopics.join(', ') || 'none'}`,
       'Generate one new CO series now.',
     ].join('\n');
-    const data = await apiStep(body, 'Generating a listening series…', () =>
+    const recorded = await nextRecorded(tracker.level);
+    if (!alive) return;
+    const data = recorded || await apiStep(body, 'Generating a listening series…', () =>
       generateJSON(CO_GENERATOR, userMsg, {
         validate: (o) => {
           if (typeof o.script !== 'string' || !o.script.trim()) throw new Error('Claude’s reply has no audio script.');
@@ -49,15 +53,18 @@ export function start(container) {
     const noSoundBtn = body.querySelector('.no-sound');
     const status = body.querySelector('.audio-status');
     const audioBar = body.querySelector('.audio-bar');
+    recording = null;
+    if (data.audio) {
+      recording = new Audio(data.audio);
+      recording.preload = 'auto';
+    }
     let attempts = 0;
     const audioDone = await new Promise((resolve) => {
       // Runs straight from a tap (Play or Try again): iOS requires that.
       const play = () => {
         playBtn.disabled = true;
         attempts += 1;
-        const stopWithError = speak(data.script, {
-          // A voice can be listed but silent, so a retry lets the phone pick its own.
-          useDefaultVoice: attempts > 1,
+        const callbacks = {
           onStatus: (s) => { status.textContent = s; },
           onEnd: () => resolve('Audio finished.'),
           onError: (msg) => {
@@ -80,7 +87,11 @@ export function start(container) {
             box.append(retry, read);
             audioBar.after(box);
           },
-        });
+        };
+        const stopWithError = recording
+          ? playRecording(recording, NO_SOUND_HELP, callbacks)
+          // A voice can be listed but silent, so a retry lets the phone pick its own.
+          : speak(data.script, { useDefaultVoice: attempts > 1, ...callbacks });
         // The browser can report normal playback while the phone stays silent, so
         // only the learner can tell us.
         if (stopWithError) {
@@ -97,6 +108,7 @@ export function start(container) {
     const answers = await quiz.start();
     if (!alive) return;
 
+    if (recorded) markPlayed(recorded.id);
     const after = body.querySelector('.after');
     renderResults(after, { mode: 'CO', questions: data.questions, answers, source: data.script });
     const level = tracker.record(answers);
@@ -112,6 +124,7 @@ export function start(container) {
   return () => {
     alive = false;
     quiz?.stop();
+    recording?.pause();
     window.speechSynthesis?.cancel();
     if (navigator.audioSession) navigator.audioSession.type = 'auto';
   };
