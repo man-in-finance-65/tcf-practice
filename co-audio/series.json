@@ -1,0 +1,1132 @@
+[
+ {
+  "id": "b1-01",
+  "level": "B1",
+  "topic": "housing",
+  "audio": "co-audio/b1-01.mp3",
+  "script": "Bonjour monsieur, ici l'agence immobilière. Je vous appelle au sujet de l'appartement que vous avez visité mardi. Le propriétaire a accepté votre dossier. Par contre, vous ne pourrez pas emménager le premier mars, parce que les travaux de la salle de bains ne sont pas terminés. Le logement sera prêt le quinze mars. Je suis vraiment désolée pour ce retard. Pour compenser, le propriétaire vous offre deux semaines de loyer. Pouvez-vous me rappeler avant vendredi pour fixer la signature du contrat ? Merci et bonne journée.",
+  "questions": [
+   {
+    "id": 1,
+    "type": "number_date_place",
+    "text": "À quelle date l'appartement sera-t-il prêt ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Le premier mars"
+     },
+     {
+      "id": "B",
+      "text": "Le quinze mars"
+     },
+     {
+      "id": "C",
+      "text": "Mardi prochain"
+     },
+     {
+      "id": "D",
+      "text": "Vendredi"
+     }
+    ],
+    "correct_id": "B",
+    "error_type_if_wrong": "NEGATION_MANQUEE",
+    "explanation": "L'agence dit : « Le logement sera prêt le quinze mars. »"
+   },
+   {
+    "id": 2,
+    "type": "reason",
+    "text": "Pourquoi l'emménagement est-il retardé ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Le dossier du locataire est incomplet"
+     },
+     {
+      "id": "B",
+      "text": "Le propriétaire a changé d'avis"
+     },
+     {
+      "id": "C",
+      "text": "Les travaux de la salle de bains continuent"
+     },
+     {
+      "id": "D",
+      "text": "Le contrat contient une erreur"
+     }
+    ],
+    "correct_id": "C",
+    "error_type_if_wrong": "MOT_REPRIS",
+    "explanation": "La raison donnée : « parce que les travaux de la salle de bains ne sont pas terminés »."
+   },
+   {
+    "id": 3,
+    "type": "consequence",
+    "text": "Que propose le propriétaire à cause du retard ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Deux semaines de loyer gratuites"
+     },
+     {
+      "id": "B",
+      "text": "Un autre appartement"
+     },
+     {
+      "id": "C",
+      "text": "Une nouvelle visite"
+     },
+     {
+      "id": "D",
+      "text": "Une signature sans rendez-vous"
+     }
+    ],
+    "correct_id": "A",
+    "error_type_if_wrong": "MOT_REPRIS",
+    "explanation": "« Pour compenser, le propriétaire vous offre deux semaines de loyer. »"
+   },
+   {
+    "id": 4,
+    "type": "opinion",
+    "text": "Quel sentiment l'employée exprime-t-elle ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "De la colère"
+     },
+     {
+      "id": "B",
+      "text": "De la joie"
+     },
+     {
+      "id": "C",
+      "text": "De l'inquiétude"
+     },
+     {
+      "id": "D",
+      "text": "Du regret"
+     }
+    ],
+    "correct_id": "D",
+    "error_type_if_wrong": "INFERENCE_DEGUISEE",
+    "explanation": "Elle dit : « Je suis vraiment désolée pour ce retard. »"
+   }
+  ]
+ },
+ {
+  "id": "b1-02",
+  "level": "B1",
+  "topic": "workplace",
+  "audio": "co-audio/b1-02.mp3",
+  "script": "Bonjour à tous. Avant de commencer la réunion, j'ai une information importante. À partir du lundi six mai, notre équipe travaillera au troisième étage, parce que nos bureaux actuels sont devenus trop petits. Vous n'avez pas besoin de transporter vos ordinateurs : le service informatique s'en occupera pendant le week-end. En revanche, merci de vider vos tiroirs avant vendredi soir, sinon vos affaires seront mises dans des cartons. Personnellement, je suis très content de ce changement. Nous aurons enfin de la lumière et une vraie salle de pause.",
+  "questions": [
+   {
+    "id": 1,
+    "type": "number_date_place",
+    "text": "Où l'équipe va-t-elle travailler à partir du 6 mai ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Dans un autre bâtiment"
+     },
+     {
+      "id": "B",
+      "text": "Au sixième étage"
+     },
+     {
+      "id": "C",
+      "text": "À la maison"
+     },
+     {
+      "id": "D",
+      "text": "Au troisième étage"
+     }
+    ],
+    "correct_id": "D",
+    "error_type_if_wrong": "MOT_REPRIS",
+    "explanation": "« Notre équipe travaillera au troisième étage. » Le six est la date, pas l'étage."
+   },
+   {
+    "id": 2,
+    "type": "reason",
+    "text": "Pourquoi l'équipe change-t-elle de bureaux ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Les bureaux actuels sont trop petits"
+     },
+     {
+      "id": "B",
+      "text": "Les ordinateurs sont trop vieux"
+     },
+     {
+      "id": "C",
+      "text": "La salle de pause est fermée"
+     },
+     {
+      "id": "D",
+      "text": "Le loyer est trop cher"
+     }
+    ],
+    "correct_id": "A",
+    "error_type_if_wrong": "MOT_REPRIS",
+    "explanation": "« Parce que nos bureaux actuels sont devenus trop petits. »"
+   },
+   {
+    "id": 3,
+    "type": "consequence",
+    "text": "Que doivent faire les employés avant vendredi soir ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Transporter leur ordinateur"
+     },
+     {
+      "id": "B",
+      "text": "Vider leurs tiroirs"
+     },
+     {
+      "id": "C",
+      "text": "Acheter des cartons"
+     },
+     {
+      "id": "D",
+      "text": "Appeler le service informatique"
+     }
+    ],
+    "correct_id": "B",
+    "error_type_if_wrong": "NEGATION_MANQUEE",
+    "explanation": "« Vous n'avez pas besoin de transporter vos ordinateurs », mais « merci de vider vos tiroirs avant vendredi soir »."
+   },
+   {
+    "id": 4,
+    "type": "opinion",
+    "text": "Que pense l'homme de ce changement ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Il est inquiet"
+     },
+     {
+      "id": "B",
+      "text": "Il est indifférent"
+     },
+     {
+      "id": "C",
+      "text": "Il est satisfait"
+     },
+     {
+      "id": "D",
+      "text": "Il est déçu"
+     }
+    ],
+    "correct_id": "C",
+    "error_type_if_wrong": "INFERENCE_DEGUISEE",
+    "explanation": "« Personnellement, je suis très content de ce changement. »"
+   }
+  ]
+ },
+ {
+  "id": "b1-03",
+  "level": "B1",
+  "topic": "travel",
+  "audio": "co-audio/b1-03.mp3",
+  "script": "Mesdames et messieurs, votre attention, s'il vous plaît. Le train à destination de Québec, prévu à quinze heures, partira avec quarante minutes de retard à cause d'un problème électrique. Le départ se fera voie sept, et non voie quatre. Les voyageurs qui ont une correspondance pour Rimouski doivent se présenter au guichet, car ils prendront un autocar. Les billets restent valables, vous n'avez donc rien à payer. Nous comprenons votre frustration et nous vous remercions de votre patience.",
+  "questions": [
+   {
+    "id": 1,
+    "type": "number_date_place",
+    "text": "De quelle voie le train va-t-il partir ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "De la voie quatre"
+     },
+     {
+      "id": "B",
+      "text": "De la voie sept"
+     },
+     {
+      "id": "C",
+      "text": "De la voie quinze"
+     },
+     {
+      "id": "D",
+      "text": "De la voie quarante"
+     }
+    ],
+    "correct_id": "B",
+    "error_type_if_wrong": "NEGATION_MANQUEE",
+    "explanation": "« Le départ se fera voie sept, et non voie quatre. »"
+   },
+   {
+    "id": 2,
+    "type": "reason",
+    "text": "Pourquoi le train est-il en retard ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "À cause de la neige"
+     },
+     {
+      "id": "B",
+      "text": "À cause d'un autocar"
+     },
+     {
+      "id": "C",
+      "text": "À cause d'un problème électrique"
+     },
+     {
+      "id": "D",
+      "text": "À cause d'un voyageur malade"
+     }
+    ],
+    "correct_id": "C",
+    "error_type_if_wrong": "MOT_REPRIS",
+    "explanation": "« Avec quarante minutes de retard à cause d'un problème électrique. »"
+   },
+   {
+    "id": 3,
+    "type": "consequence",
+    "text": "Que doivent faire les voyageurs pour Rimouski ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Aller au guichet"
+     },
+     {
+      "id": "B",
+      "text": "Acheter un nouveau billet"
+     },
+     {
+      "id": "C",
+      "text": "Attendre le train suivant"
+     },
+     {
+      "id": "D",
+      "text": "Aller sur la voie quatre"
+     }
+    ],
+    "correct_id": "A",
+    "error_type_if_wrong": "NEGATION_MANQUEE",
+    "explanation": "Ils « doivent se présenter au guichet ». Les billets restent valables."
+   },
+   {
+    "id": 4,
+    "type": "opinion",
+    "text": "Selon l'annonce, que ressentent sans doute les voyageurs ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "De la peur"
+     },
+     {
+      "id": "B",
+      "text": "De la surprise"
+     },
+     {
+      "id": "C",
+      "text": "De la fierté"
+     },
+     {
+      "id": "D",
+      "text": "De la frustration"
+     }
+    ],
+    "correct_id": "D",
+    "error_type_if_wrong": "MOT_REPRIS",
+    "explanation": "« Nous comprenons votre frustration. »"
+   }
+  ]
+ },
+ {
+  "id": "b1-04",
+  "level": "B1",
+  "topic": "health",
+  "audio": "co-audio/b1-04.mp3",
+  "script": "Salut Karim, c'est Julien. Je ne viendrai pas au match de samedi. Je me suis fait mal au genou en courant dans le parc, et le médecin m'a interdit le sport pendant trois semaines. Ce n'est pas grave, je n'ai pas besoin d'opération, mais je dois me reposer. Du coup, il vous manque un joueur. J'ai demandé à mon frère, et il est d'accord pour me remplacer. Je suis vraiment déçu, parce que j'attendais ce match depuis des mois. Rappelle-moi ce soir pour organiser tout ça !",
+  "questions": [
+   {
+    "id": 1,
+    "type": "number_date_place",
+    "text": "Combien de temps Julien doit-il arrêter le sport ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Trois jours"
+     },
+     {
+      "id": "B",
+      "text": "Une semaine"
+     },
+     {
+      "id": "C",
+      "text": "Trois semaines"
+     },
+     {
+      "id": "D",
+      "text": "Trois mois"
+     }
+    ],
+    "correct_id": "C",
+    "error_type_if_wrong": "MOT_REPRIS",
+    "explanation": "« Le médecin m'a interdit le sport pendant trois semaines. »"
+   },
+   {
+    "id": 2,
+    "type": "reason",
+    "text": "Pourquoi Julien ne jouera-t-il pas samedi ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Il doit se faire opérer"
+     },
+     {
+      "id": "B",
+      "text": "Il s'est blessé au genou"
+     },
+     {
+      "id": "C",
+      "text": "Il part avec son frère"
+     },
+     {
+      "id": "D",
+      "text": "Il préfère courir dans le parc"
+     }
+    ],
+    "correct_id": "B",
+    "error_type_if_wrong": "NEGATION_MANQUEE",
+    "explanation": "Il s'est « fait mal au genou ». Il précise : « je n'ai pas besoin d'opération »."
+   },
+   {
+    "id": 3,
+    "type": "consequence",
+    "text": "Quelle solution Julien a-t-il trouvée ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Le match est reporté"
+     },
+     {
+      "id": "B",
+      "text": "L'équipe jouera sans lui et sans remplaçant"
+     },
+     {
+      "id": "C",
+      "text": "Karim cherchera un joueur"
+     },
+     {
+      "id": "D",
+      "text": "Son frère jouera à sa place"
+     }
+    ],
+    "correct_id": "D",
+    "error_type_if_wrong": "MOT_REPRIS",
+    "explanation": "« J'ai demandé à mon frère, et il est d'accord pour me remplacer. »"
+   },
+   {
+    "id": 4,
+    "type": "opinion",
+    "text": "Comment Julien se sent-il ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Déçu"
+     },
+     {
+      "id": "B",
+      "text": "Soulagé"
+     },
+     {
+      "id": "C",
+      "text": "En colère"
+     },
+     {
+      "id": "D",
+      "text": "Stressé"
+     }
+    ],
+    "correct_id": "A",
+    "error_type_if_wrong": "INFERENCE_DEGUISEE",
+    "explanation": "« Je suis vraiment déçu, parce que j'attendais ce match depuis des mois. »"
+   }
+  ]
+ },
+ {
+  "id": "b1-05",
+  "level": "B1",
+  "topic": "culture",
+  "audio": "co-audio/b1-05.mp3",
+  "script": "Cette semaine, je vous conseille une petite exposition au musée de la Ville. Elle présente soixante photos de familles arrivées à Montréal dans les années cinquante. L'entrée est gratuite le jeudi soir, mais attention, il n'y a pas de visite guidée ce jour-là. J'ai été très émue par les lettres placées à côté des photos, car elles racontent la vie quotidienne avec des mots simples. L'exposition a beaucoup de succès, donc le musée a décidé de la prolonger jusqu'au dix juin. Réservez votre place en ligne !",
+  "questions": [
+   {
+    "id": 1,
+    "type": "number_date_place",
+    "text": "Jusqu'à quand peut-on voir l'exposition ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Jusqu'à jeudi soir"
+     },
+     {
+      "id": "B",
+      "text": "Jusqu'à la fin de la semaine"
+     },
+     {
+      "id": "C",
+      "text": "Jusqu'au seize juin"
+     },
+     {
+      "id": "D",
+      "text": "Jusqu'au dix juin"
+     }
+    ],
+    "correct_id": "D",
+    "error_type_if_wrong": "MOT_REPRIS",
+    "explanation": "Le musée a décidé de la prolonger « jusqu'au dix juin »."
+   },
+   {
+    "id": 2,
+    "type": "reason",
+    "text": "Pourquoi les lettres ont-elles touché la journaliste ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Elles racontent la vie de tous les jours simplement"
+     },
+     {
+      "id": "B",
+      "text": "Elles ont été écrites par sa famille"
+     },
+     {
+      "id": "C",
+      "text": "Elles sont très anciennes"
+     },
+     {
+      "id": "D",
+      "text": "Elles sont lues par un guide"
+     }
+    ],
+    "correct_id": "A",
+    "error_type_if_wrong": "INFERENCE_DEGUISEE",
+    "explanation": "« Car elles racontent la vie quotidienne avec des mots simples. »"
+   },
+   {
+    "id": 3,
+    "type": "consequence",
+    "text": "Que se passe-t-il le jeudi soir ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Il y a une visite guidée gratuite"
+     },
+     {
+      "id": "B",
+      "text": "Le musée est fermé"
+     },
+     {
+      "id": "C",
+      "text": "L'entrée est gratuite, mais sans guide"
+     },
+     {
+      "id": "D",
+      "text": "Les places sont plus chères"
+     }
+    ],
+    "correct_id": "C",
+    "error_type_if_wrong": "NEGATION_MANQUEE",
+    "explanation": "« L'entrée est gratuite le jeudi soir, mais […] il n'y a pas de visite guidée ce jour-là. »"
+   },
+   {
+    "id": 4,
+    "type": "opinion",
+    "text": "Quelle est l'opinion de la journaliste sur l'exposition ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Elle la trouve trop petite"
+     },
+     {
+      "id": "B",
+      "text": "Elle la recommande"
+     },
+     {
+      "id": "C",
+      "text": "Elle la trouve trop longue"
+     },
+     {
+      "id": "D",
+      "text": "Elle hésite à y aller"
+     }
+    ],
+    "correct_id": "B",
+    "error_type_if_wrong": "MOT_REPRIS",
+    "explanation": "« Je vous conseille une petite exposition » et « J'ai été très émue »."
+   }
+  ]
+ },
+ {
+  "id": "b1-06",
+  "level": "B1",
+  "topic": "environment",
+  "audio": "co-audio/b1-06.mp3",
+  "script": "Bonjour, vous écoutez les nouvelles de votre quartier. Dès le mois d'avril, la rue des Érables sera fermée aux voitures chaque dimanche, de neuf heures à seize heures. La mairie a pris cette décision parce que l'air est trop pollué près de l'école. Les autobus ne passeront pas dans cette rue le dimanche ; ils s'arrêteront devant la bibliothèque. Certains commerçants sont inquiets, ils ont peur de perdre des clients. Les parents, eux, sont ravis : leurs enfants pourront enfin jouer dehors en sécurité.",
+  "questions": [
+   {
+    "id": 1,
+    "type": "number_date_place",
+    "text": "Quand la rue sera-t-elle fermée aux voitures ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Tous les jours d'avril"
+     },
+     {
+      "id": "B",
+      "text": "Le dimanche, de 9 h à 16 h"
+     },
+     {
+      "id": "C",
+      "text": "Le samedi et le dimanche"
+     },
+     {
+      "id": "D",
+      "text": "Du lundi au vendredi, près de l'école"
+     }
+    ],
+    "correct_id": "B",
+    "error_type_if_wrong": "MOT_REPRIS",
+    "explanation": "« Chaque dimanche, de neuf heures à seize heures. »"
+   },
+   {
+    "id": 2,
+    "type": "reason",
+    "text": "Pourquoi la mairie a-t-elle pris cette décision ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Pour aider les commerçants"
+     },
+     {
+      "id": "B",
+      "text": "Pour construire une bibliothèque"
+     },
+     {
+      "id": "C",
+      "text": "Pour réparer la rue"
+     },
+     {
+      "id": "D",
+      "text": "Pour réduire la pollution près de l'école"
+     }
+    ],
+    "correct_id": "D",
+    "error_type_if_wrong": "INFERENCE_DEGUISEE",
+    "explanation": "« Parce que l'air est trop pollué près de l'école. »"
+   },
+   {
+    "id": 3,
+    "type": "consequence",
+    "text": "Quelle est la conséquence pour les autobus le dimanche ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Ils s'arrêteront devant la bibliothèque"
+     },
+     {
+      "id": "B",
+      "text": "Ils s'arrêteront devant l'école"
+     },
+     {
+      "id": "C",
+      "text": "Ils seront gratuits"
+     },
+     {
+      "id": "D",
+      "text": "Ils passeront plus souvent"
+     }
+    ],
+    "correct_id": "A",
+    "error_type_if_wrong": "NEGATION_MANQUEE",
+    "explanation": "« Les autobus ne passeront pas dans cette rue le dimanche ; ils s'arrêteront devant la bibliothèque. »"
+   },
+   {
+    "id": 4,
+    "type": "opinion",
+    "text": "Que ressentent les commerçants ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "De la joie"
+     },
+     {
+      "id": "B",
+      "text": "De la fierté"
+     },
+     {
+      "id": "C",
+      "text": "De l'inquiétude"
+     },
+     {
+      "id": "D",
+      "text": "De l'indifférence"
+     }
+    ],
+    "correct_id": "C",
+    "error_type_if_wrong": "MOT_REPRIS",
+    "explanation": "« Certains commerçants sont inquiets. » Ce sont les parents qui sont ravis."
+   }
+  ]
+ },
+ {
+  "id": "b2-01",
+  "level": "B2",
+  "topic": "workplace",
+  "audio": "co-audio/b2-01.mp3",
+  "script": "– Alors, Marc, le télétravail, tu continues ?\n– Oui, mais seulement deux jours par semaine. Au début, j'étais à la maison tout le temps, et franchement, je ne le regrette pas, mais je me sentais isolé.\n– Pourtant, tu disais que tu étais plus efficace chez toi.\n– C'est vrai, je le suis toujours. Ce n'est pas une question d'efficacité. Si je suis revenu au bureau, c'est parce que les échanges avec les collègues me manquaient.\n– Moi, mon directeur refuse toute souplesse. Résultat, deux personnes ont démissionné en janvier.\n– Ça ne m'étonne pas. Je trouve ça aberrant de ne pas faire confiance aux gens.",
+  "questions": [
+   {
+    "id": 1,
+    "type": "number_date_place",
+    "text": "Combien de jours par semaine Marc travaille-t-il maintenant à la maison ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Tous les jours"
+     },
+     {
+      "id": "B",
+      "text": "Un seul jour"
+     },
+     {
+      "id": "C",
+      "text": "Deux jours"
+     },
+     {
+      "id": "D",
+      "text": "Aucun jour"
+     }
+    ],
+    "correct_id": "C",
+    "error_type_if_wrong": "MOT_REPRIS",
+    "explanation": "Marc continue le télétravail, « mais seulement deux jours par semaine »."
+   },
+   {
+    "id": 2,
+    "type": "reason",
+    "text": "Pourquoi Marc est-il revenu au bureau ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Ses collègues lui manquaient"
+     },
+     {
+      "id": "B",
+      "text": "Il était moins efficace chez lui"
+     },
+     {
+      "id": "C",
+      "text": "Son directeur l'a exigé"
+     },
+     {
+      "id": "D",
+      "text": "Il regrettait d'avoir essayé le télétravail"
+     }
+    ],
+    "correct_id": "A",
+    "error_type_if_wrong": "NEGATION_MANQUEE",
+    "explanation": "« C'est parce que les échanges avec les collègues me manquaient. » Il précise : « Ce n'est pas une question d'efficacité. »"
+   },
+   {
+    "id": 3,
+    "type": "consequence",
+    "text": "Quelle a été la conséquence du refus du directeur de la femme ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Deux personnes ont été renvoyées"
+     },
+     {
+      "id": "B",
+      "text": "Des employés ont quitté l'entreprise"
+     },
+     {
+      "id": "C",
+      "text": "L'équipe est devenue plus efficace"
+     },
+     {
+      "id": "D",
+      "text": "Le télétravail a commencé en janvier"
+     }
+    ],
+    "correct_id": "B",
+    "error_type_if_wrong": "MOT_REPRIS",
+    "explanation": "« Résultat, deux personnes ont démissionné en janvier. » Démissionner, c'est partir de soi-même."
+   },
+   {
+    "id": 4,
+    "type": "opinion",
+    "text": "Que pense Marc de l'attitude de ce directeur ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Il la comprend"
+     },
+     {
+      "id": "B",
+      "text": "Il la trouve prudente"
+     },
+     {
+      "id": "C",
+      "text": "Il n'a pas d'avis"
+     },
+     {
+      "id": "D",
+      "text": "Il la trouve absurde"
+     }
+    ],
+    "correct_id": "D",
+    "error_type_if_wrong": "INFERENCE_DEGUISEE",
+    "explanation": "« Je trouve ça aberrant de ne pas faire confiance aux gens. »"
+   }
+  ]
+ },
+ {
+  "id": "b2-02",
+  "level": "B2",
+  "topic": "technology",
+  "audio": "co-audio/b2-02.mp3",
+  "script": "– Docteure Lambert, vous avez suivi huit cents adolescents pendant quatre ans. Les écrans sont-ils responsables de leur manque de sommeil ?\n– En partie seulement. Contrairement à ce qu'on lit souvent, ce n'est pas la durée totale qui pose problème, c'est le moment. Un adolescent qui regarde son téléphone juste avant de dormir perd environ quarante minutes de sommeil.\n– Il faut donc interdire le téléphone ?\n– Je n'y suis pas favorable. Une interdiction totale crée des conflits, et les jeunes finissent par se cacher. Mieux vaut laisser les appareils hors de la chambre. Je reste d'ailleurs assez optimiste, car les familles qui l'ont fait ont vu des progrès en deux semaines.",
+  "questions": [
+   {
+    "id": 1,
+    "type": "number_date_place",
+    "text": "Combien de temps l'étude a-t-elle duré ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Deux semaines"
+     },
+     {
+      "id": "B",
+      "text": "Quarante jours"
+     },
+     {
+      "id": "C",
+      "text": "Huit ans"
+     },
+     {
+      "id": "D",
+      "text": "Quatre ans"
+     }
+    ],
+    "correct_id": "D",
+    "error_type_if_wrong": "MOT_REPRIS",
+    "explanation": "« Vous avez suivi huit cents adolescents pendant quatre ans. »"
+   },
+   {
+    "id": 2,
+    "type": "reason",
+    "text": "Selon la docteure, qu'est-ce qui nuit surtout au sommeil ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Le nombre total d'heures d'écran"
+     },
+     {
+      "id": "B",
+      "text": "L'utilisation du téléphone juste avant de dormir"
+     },
+     {
+      "id": "C",
+      "text": "Les conflits avec les parents"
+     },
+     {
+      "id": "D",
+      "text": "Le bruit dans la chambre"
+     }
+    ],
+    "correct_id": "B",
+    "error_type_if_wrong": "NEGATION_MANQUEE",
+    "explanation": "« Ce n'est pas la durée totale qui pose problème, c'est le moment. »"
+   },
+   {
+    "id": 3,
+    "type": "consequence",
+    "text": "Selon elle, que provoque une interdiction totale ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Des tensions et des usages cachés"
+     },
+     {
+      "id": "B",
+      "text": "Un meilleur sommeil en deux semaines"
+     },
+     {
+      "id": "C",
+      "text": "Une baisse des résultats scolaires"
+     },
+     {
+      "id": "D",
+      "text": "Une plus grande confiance"
+     }
+    ],
+    "correct_id": "A",
+    "error_type_if_wrong": "INFERENCE_DEGUISEE",
+    "explanation": "« Une interdiction totale crée des conflits, et les jeunes finissent par se cacher. »"
+   },
+   {
+    "id": 4,
+    "type": "opinion",
+    "text": "Quelle est l'attitude générale de la docteure ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Elle est découragée"
+     },
+     {
+      "id": "B",
+      "text": "Elle est alarmiste"
+     },
+     {
+      "id": "C",
+      "text": "Elle est plutôt confiante"
+     },
+     {
+      "id": "D",
+      "text": "Elle est indifférente"
+     }
+    ],
+    "correct_id": "C",
+    "error_type_if_wrong": "MOT_REPRIS",
+    "explanation": "« Je reste d'ailleurs assez optimiste. »"
+   }
+  ]
+ },
+ {
+  "id": "b2-03",
+  "level": "B2",
+  "topic": "society",
+  "audio": "co-audio/b2-03.mp3",
+  "script": "– Tu as vu ? La mairie veut supprimer la bibliothèque du quartier.\n– Non, ce n'est pas tout à fait ça. Elle ne va pas disparaître, elle va être regroupée avec le centre sportif, à deux kilomètres d'ici.\n– Pour les personnes âgées, ça revient au même. Ma mère a soixante-quinze ans et ne conduit plus. Elle n'ira tout simplement pas.\n– Je comprends, mais le bâtiment actuel coûte une fortune en chauffage. C'est pour cette raison qu'ils déménagent.\n– Eh bien, je suis scandalisée qu'on n'ait consulté personne. J'ai lancé une pétition, et du coup, la mairie organise une réunion publique le douze.",
+  "questions": [
+   {
+    "id": 1,
+    "type": "number_date_place",
+    "text": "Où la bibliothèque sera-t-elle installée ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Dans la mairie"
+     },
+     {
+      "id": "B",
+      "text": "Dans un centre sportif, à deux kilomètres"
+     },
+     {
+      "id": "C",
+      "text": "À douze kilomètres du quartier"
+     },
+     {
+      "id": "D",
+      "text": "Dans une maison pour personnes âgées"
+     }
+    ],
+    "correct_id": "B",
+    "error_type_if_wrong": "MOT_REPRIS",
+    "explanation": "« Elle va être regroupée avec le centre sportif, à deux kilomètres d'ici. »"
+   },
+   {
+    "id": 2,
+    "type": "reason",
+    "text": "Pourquoi la mairie veut-elle déplacer la bibliothèque ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Le chauffage du bâtiment coûte trop cher"
+     },
+     {
+      "id": "B",
+      "text": "Peu de gens la fréquentent"
+     },
+     {
+      "id": "C",
+      "text": "Le bâtiment est dangereux"
+     },
+     {
+      "id": "D",
+      "text": "Les habitants l'ont demandé"
+     }
+    ],
+    "correct_id": "A",
+    "error_type_if_wrong": "OPTION_VRAIE_HORS_TEXTE",
+    "explanation": "« Le bâtiment actuel coûte une fortune en chauffage. C'est pour cette raison qu'ils déménagent. »"
+   },
+   {
+    "id": 3,
+    "type": "consequence",
+    "text": "Quel a été l'effet de la pétition ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Le projet est annulé"
+     },
+     {
+      "id": "B",
+      "text": "Le chauffage sera réparé"
+     },
+     {
+      "id": "C",
+      "text": "Une réunion publique est prévue"
+     },
+     {
+      "id": "D",
+      "text": "La bibliothèque ferme plus tôt"
+     }
+    ],
+    "correct_id": "C",
+    "error_type_if_wrong": "INFERENCE_DEGUISEE",
+    "explanation": "« J'ai lancé une pétition, et du coup, la mairie organise une réunion publique le douze. »"
+   },
+   {
+    "id": 4,
+    "type": "opinion",
+    "text": "Qu'est-ce qui choque la femme ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Le prix du chauffage"
+     },
+     {
+      "id": "B",
+      "text": "L'âge des lecteurs"
+     },
+     {
+      "id": "C",
+      "text": "La taille du centre sportif"
+     },
+     {
+      "id": "D",
+      "text": "L'absence de consultation des habitants"
+     }
+    ],
+    "correct_id": "D",
+    "error_type_if_wrong": "MOT_REPRIS",
+    "explanation": "« Je suis scandalisée qu'on n'ait consulté personne. »"
+   }
+  ]
+ },
+ {
+  "id": "b2-04",
+  "level": "B2",
+  "topic": "education",
+  "audio": "co-audio/b2-04.mp3",
+  "script": "– Aujourd'hui, nous recevons Inès, qui a repris ses études à quarante-deux ans. Pourquoi ce choix ?\n– On croit souvent que j'ai perdu mon emploi, mais pas du tout. J'étais comptable, bien payée, seulement je m'ennuyais. Je voulais un métier utile, alors je suis devenue infirmière.\n– Et financièrement ?\n– La première année a été rude. Comme je n'avais plus de salaire, nous avons vendu la voiture. Je n'ai pourtant jamais pensé à abandonner, parce que mes enfants m'encourageaient.\n– Et maintenant ?\n– Je gagne un peu moins, mais je suis fière de ce que je fais. Si c'était à refaire, je le referais plus tôt.",
+  "questions": [
+   {
+    "id": 1,
+    "type": "number_date_place",
+    "text": "À quel âge Inès a-t-elle repris ses études ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "À vingt-deux ans"
+     },
+     {
+      "id": "B",
+      "text": "À trente-deux ans"
+     },
+     {
+      "id": "C",
+      "text": "À quarante-deux ans"
+     },
+     {
+      "id": "D",
+      "text": "À cinquante-deux ans"
+     }
+    ],
+    "correct_id": "C",
+    "error_type_if_wrong": "MOT_REPRIS",
+    "explanation": "L'animateur dit qu'elle « a repris ses études à quarante-deux ans »."
+   },
+   {
+    "id": 2,
+    "type": "reason",
+    "text": "Pourquoi Inès a-t-elle quitté son ancien métier ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Elle avait perdu son emploi"
+     },
+     {
+      "id": "B",
+      "text": "Elle était mal payée"
+     },
+     {
+      "id": "C",
+      "text": "Ses enfants le demandaient"
+     },
+     {
+      "id": "D",
+      "text": "Elle s'ennuyait"
+     }
+    ],
+    "correct_id": "D",
+    "error_type_if_wrong": "NEGATION_MANQUEE",
+    "explanation": "« On croit souvent que j'ai perdu mon emploi, mais pas du tout. […] Je m'ennuyais. »"
+   },
+   {
+    "id": 3,
+    "type": "consequence",
+    "text": "Quelle a été la conséquence de la perte de son salaire ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Elle a pensé à abandonner"
+     },
+     {
+      "id": "B",
+      "text": "La famille a vendu sa voiture"
+     },
+     {
+      "id": "C",
+      "text": "Elle a repris la comptabilité"
+     },
+     {
+      "id": "D",
+      "text": "Elle a demandé un prêt"
+     }
+    ],
+    "correct_id": "B",
+    "error_type_if_wrong": "NEGATION_MANQUEE",
+    "explanation": "« Comme je n'avais plus de salaire, nous avons vendu la voiture. » Elle n'a « jamais pensé à abandonner »."
+   },
+   {
+    "id": 4,
+    "type": "opinion",
+    "text": "Que pense Inès de sa décision ?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Elle aurait aimé la prendre plus tôt"
+     },
+     {
+      "id": "B",
+      "text": "Elle la regrette un peu"
+     },
+     {
+      "id": "C",
+      "text": "Elle la trouve trop risquée"
+     },
+     {
+      "id": "D",
+      "text": "Elle est déçue de son salaire"
+     }
+    ],
+    "correct_id": "A",
+    "error_type_if_wrong": "INFERENCE_DEGUISEE",
+    "explanation": "« Si c'était à refaire, je le referais plus tôt. »"
+   }
+  ]
+ }
+]

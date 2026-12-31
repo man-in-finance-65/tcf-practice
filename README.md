@@ -5,7 +5,7 @@ Claude (`claude-sonnet-4-6`) writes the exercises and grades your answers, calle
 
 **Modes**
 
-- **CO (Compréhension Orale):** 4 questions shown first, then the audio plays once in your browser's French voice. You get 50 seconds per question.
+- **CO (Compréhension Orale):** 4 questions shown first, then the audio plays once. The recorded series in `co-audio/` come first; once you've done them all, Claude writes new ones and your browser's French voice reads them. You get 50 seconds per question.
 - **CE (Compréhension Écrite):** one text and 10 questions, each with a keyword hint. You get 90 seconds per question.
 - **EE (Expression Écrite):** a TEF Section B opinion letter (200 words minimum, 35 minutes). Claude's evaluation streams in section by section.
 - **Error log:** every wrong CO/CE answer, classified by error type and review priority. Errors that are 1, 3 or 7 days old get a "Review today" badge.
@@ -55,10 +55,11 @@ Then open <http://localhost:8000>.
 | `timer.js` | Huberman session timer and the countdown used by questions and EE |
 | `quiz.js` | Shared question runner for CO/CE: confidence slider, results, error tagging, 85/15 rule |
 | `co.js`, `ce.js`, `ee.js` | One file per practice mode |
+| `recorded.js`, `co-audio/` | Recorded listening series: MP3 files (made with the Supertonic 3 voice model) and their questions in `series.json` |
 | `errorLog.js` | Error log storage, filters, review badges |
 
 **Level-up (85/15) rule:** answers are pooled into blocks of 10. A score of 9 or 10 out of 10 switches the next series to B2. CO series have 4 questions, so leftover answers carry over into the next block.
 
-**Saved data:** only the API key, the error log (`tcf.errorLog.v1`) and the position in the EE prompt cycle are stored. Everything else, including the session timer and current level, resets when you reload the page.
+**Saved data:** only the API key, the error log (`tcf.errorLog.v1`), the recorded listening series already done (`tcf.coPlayed.v1`) and the position in the EE prompt cycle are stored. Everything else, including the session timer and current level, resets when you reload the page.
 
 **SDK:** `@anthropic-ai/sdk` is loaded from esm.sh as a single bundled file (`?bundle`), pinned to version 1.2.0 so an SDK update can't silently break the site. It downloads in the background, so the first screen doesn't wait for it.
